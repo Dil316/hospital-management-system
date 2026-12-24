@@ -163,6 +163,23 @@ On the server machine, in `server`: `npm run reset-admin`. Type the new password
 The account is unlocked and the reset is recorded in the audit log. For another administrator account: `npm run reset-admin -- <username>`.
 Other users' passwords are reset by an administrator in Users.
 
+## Backup and restore (Windows)
+
+Double-click the files in `ops/`:
+
+| File | What it does |
+| --- | --- |
+| `schedule-backup.bat` | Run once. Windows then makes a backup every day at 23:00 (or later, if the PC was off) |
+| `backup-now.bat` | Makes a backup now |
+| `test-restore.bat` | Loads the newest backup into `hms_test`, checks it and removes it. Real data is not touched. Run it every month |
+| `restore.bat` | Replaces the real data with a backup you choose. Stop the server first |
+
+A backup holds the database and the uploaded patient documents. The last 7 daily and 4 weekly backups are kept.
+They go to `C:\HMS-Backups` (the drive HMS is on). Set `BACKUP_DIR` in `server\.env` to another disk or USB drive, so that a failed disk does not take the backups with it.
+Backups contain patient data and are not encrypted: keep that disk locked away. Each run is recorded in `backup.log` in the backup folder.
+
+If the server PC is lost: copy HMS to a new PC, run `setup.bat` (no sample data), set `BACKUP_DIR`, then run `ops\restore.bat`. Logins and passwords are the ones in the backup.
+
 ## Testing (HMS-08)
 
 102 automated API tests cover every Must requirement in HMS-03. Run them after any change:
