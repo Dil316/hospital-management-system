@@ -29,6 +29,10 @@ module.exports = {
   sessionMinutes: Number(process.env.SESSION_MINUTES || 15),     // UM-10, NFR-07
   cookieSecure: process.env.COOKIE_SECURE === 'true',             // true when served over HTTPS
   adminPassword: process.env.ADMIN_PASSWORD || '',
+  // Online demo only: Express also serves the built client. On a hospital server Nginx does this (HMS-05 section 8.4).
+  serveClient: process.env.SERVE_CLIENT === 'true',
+  // Which proxies may state the visitor's address: 'loopback' for Nginx on this machine, or a number of proxies.
+  trustProxy: /^\d+$/.test(process.env.TRUST_PROXY || '') ? Number(process.env.TRUST_PROXY) : 'loopback',
   clientOrigin: process.env.CLIENT_ORIGIN || 'http://localhost:5173',
   // Uploaded patient documents: outside any public folder (HMS-05 section 7).
   uploadDir: require('path').resolve(__dirname, '../..', process.env.UPLOAD_DIR || 'uploads'),

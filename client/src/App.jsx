@@ -1,5 +1,6 @@
 // Routes: login is public; everything else sits inside the shared layout and checks the role.
 import { Navigate, Route, Routes } from 'react-router-dom';
+import DemoNotice from './components/DemoNotice.jsx';
 import Layout from './components/Layout.jsx';
 import ProtectedRoute from './routes/ProtectedRoute.jsx';
 import { MENU } from './config/menu.js';
@@ -74,14 +75,14 @@ const SUB_PAGES = [
 export default function App() {
   return (
     <Routes>
-      <Route path="/login" element={<Login />} />
+      <Route path="/login" element={<><DemoNotice /><Login /></>} />
       {/* Print pages: no menu, A4 layout */}
       <Route path="/print/prescription/:id" element={<ProtectedRoute roles={['Doctor', 'Nurse']}><PrintPrescription /></ProtectedRoute>} />
       <Route path="/print/invoice/:id" element={<ProtectedRoute roles={['Admin', 'Accountant', 'Receptionist']}><PrintInvoice /></ProtectedRoute>} />
       <Route path="/print/report/:type" element={<ProtectedRoute roles={['Admin', 'Doctor', 'Receptionist', 'LabStaff', 'Pharmacist', 'Accountant']}><PrintReport /></ProtectedRoute>} />
       <Route path="/print/receipt/:id" element={<ProtectedRoute roles={['Admin', 'Accountant']}><PrintReceipt /></ProtectedRoute>} />
       <Route path="/print/lab/:id" element={<ProtectedRoute roles={['Admin', 'Doctor', 'Nurse', 'LabStaff']}><PrintLabReport /></ProtectedRoute>} />
-      <Route element={<ProtectedRoute><Layout /></ProtectedRoute>}>
+      <Route element={<ProtectedRoute><DemoNotice /><Layout /></ProtectedRoute>}>
         <Route index element={<Navigate to="/dashboard" replace />} />
         {MENU.map((item) => {
           const Page = PAGES[item.path];

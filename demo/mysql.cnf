@@ -1,0 +1,15 @@
+# Small settings, so that MySQL and the API fit in 512 MB of memory.
+[mysqld]
+datadir=/data/mysql
+socket=/data/mysql.sock
+pid-file=/data/mysql.pid
+secure-file-priv=NULL
+bind-address=127.0.0.1
+mysqlx=OFF
+performance_schema=OFF
+skip-log-bin
+innodb_buffer_pool_size=32M
+innodb_log_buffer_size=4M
+key_buffer_size=1M
+max_connections=20
+table_open_cache=200

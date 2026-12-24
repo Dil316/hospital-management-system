@@ -180,6 +180,15 @@ Backups contain patient data and are not encrypted: keep that disk locked away. 
 
 If the server PC is lost: copy HMS to a new PC, run `setup.bat` (no sample data), set `BACKUP_DIR`, then run `ops\restore.bat`. Logins and passwords are the ones in the backup.
 
+## Online demo (sample data only)
+
+`demo/` and `render.yaml` put the client, the API and MySQL in one container on Render's free plan, for showing HMS to people through a link.
+It is not for a hospital: there are no backups, and the data is created again from `seed.sql` at every start, so changes are lost. Never enter real patients.
+
+1. On https://dashboard.render.com sign in with GitHub, then New, Blueprint, and choose this repository.
+2. Type a `DEMO_PASSWORD` (8+ characters, letters and numbers). Every login, `admin` included, uses it instead of `Test1234`.
+3. Apply. When the service is Live, its `onrender.com` address is the link.
+
 ## Testing (HMS-08)
 
 102 automated API tests cover every Must requirement in HMS-03. Run them after any change:
