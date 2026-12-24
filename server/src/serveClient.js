@@ -1,4 +1,4 @@
-// Serves the built client from Express, for the online demo (SERVE_CLIENT=true). See demo/Dockerfile.
+// Serves the built client from Express, for the online demo (SERVE_CLIENT=true). See Dockerfile.
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');

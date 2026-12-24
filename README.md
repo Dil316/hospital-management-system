@@ -182,12 +182,12 @@ If the server PC is lost: copy HMS to a new PC, run `setup.bat` (no sample data)
 
 ## Online demo (sample data only)
 
-`demo/` and `render.yaml` put the client, the API and MySQL in one container on Render's free plan, for showing HMS to people through a link.
+`Dockerfile` and `demo/` put the client, the API and MySQL in one container, for showing HMS to people through a link on a free container host.
 It is not for a hospital: there are no backups, and the data is created again from `seed.sql` at every start, so changes are lost. Never enter real patients.
 
-1. On https://dashboard.render.com sign in with GitHub, then New, Blueprint, and choose this repository.
-2. Type a `DEMO_PASSWORD` (8+ characters, letters and numbers). Every login, `admin` included, uses it instead of `Test1234`.
-3. Apply. When the service is Live, its `onrender.com` address is the link.
+1. Create a container from this repository on the host (SnapDeploy needs no card; Render asks for one and can use `render.yaml`). It uses the `Dockerfile` here, port 10000 and 512 MB of memory.
+2. Set one environment variable, `DEMO_PASSWORD` (8+ characters, letters and numbers). Every login, `admin` included, uses it instead of `Test1234`.
+3. Deploy. The host shows the link.
 
 ## Testing (HMS-08)
 

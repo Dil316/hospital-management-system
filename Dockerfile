@@ -28,6 +28,6 @@ RUN mkdir -p /data /hms/server/uploads \
 USER mysql
 # Preparing the empty database here makes each start faster.
 RUN mysqld --defaults-file=/hms/demo/mysql.cnf --initialize-insecure
-ENV NODE_ENV=production PORT=10000 SERVE_CLIENT=true COOKIE_SECURE=true TRUST_PROXY=1
+ENV PORT=10000
 EXPOSE 10000
 CMD ["bash", "demo/start.sh"]
