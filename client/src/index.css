@@ -1,0 +1,112 @@
+@import '@fontsource/atkinson-hyperlegible/400.css';
+@import '@fontsource/atkinson-hyperlegible/700.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme colours (R G B). Light is the default; html.dark swaps them (a light/dark switch for night shifts). */
+:root {
+  --slate-50: 243 246 246; --slate-100: 232 238 238; --slate-200: 220 229 229; --slate-300: 195 208 209; --slate-400: 147 165 167;
+  --slate-500: 91 114 117; --slate-600: 71 94 97; --slate-700: 52 73 76; --slate-800: 30 53 57; --slate-900: 16 42 46;
+  --brand-50: 238 247 246; --brand-100: 211 236 233; --brand-200: 168 216 211;
+  --surface: 255 255 255;
+  --chart-1: #008C84;                       /* chart bars: passes chroma and contrast checks on white */
+}
+html.dark {
+  color-scheme: dark;                        /* native date pickers, selects and scrollbars go dark too */
+  --slate-50: 12 24 26; --slate-100: 22 40 43; --slate-200: 36 58 62; --slate-300: 52 77 81; --slate-400: 95 119 122;
+  --slate-500: 147 169 171; --slate-600: 169 189 191; --slate-700: 195 211 212; --slate-800: 220 231 231; --slate-900: 238 244 244;
+  --brand-50: 17 48 46; --brand-100: 21 67 64; --brand-200: 29 90 85;
+  --surface: 19 35 38;
+  --chart-1: #2FB0A6;                       /* lighter step for the dark surface, checked separately */
+}
+
+@layer base {
+  html { -webkit-font-smoothing: antialiased; }
+  body { @apply bg-slate-50 text-slate-900; font-size: 15px; }
+  /* Numbers line up in columns: amounts, queue numbers, stock. */
+  table, .tabular { font-variant-numeric: tabular-nums; }
+  h1 { letter-spacing: -0.01em; }
+  /* Visible keyboard focus everywhere (HMS-07 8.1). */
+  a:focus-visible, button:focus-visible, select:focus-visible, input[type='checkbox']:focus-visible {
+    @apply outline-none ring-2 ring-brand-600 ring-offset-2;
+    --tw-ring-offset-color: rgb(var(--surface));
+  }
+  input[type='checkbox'] { accent-color: #0B7A75; }
+  /* Tables: quiet header, a teal tint on the row under the pointer. */
+  thead th { @apply text-[13px] font-bold text-slate-600; }
+  tbody tr { @apply transition-colors; }
+  tbody tr:hover { @apply bg-brand-50/50; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+/* Shared input style (HMS-07 1.3 FormField) */
+@layer components {
+  .input {
+    @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-[15px] text-slate-900 placeholder:text-slate-400
+           focus:border-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-600/15;
+  }
+  .input-error { @apply border-red-600 focus:border-red-600 focus:ring-red-600/15; }
+}
+
+/* Login: the heartbeat line draws once when the page opens. */
+.ecg path { stroke-dasharray: 900; stroke-dashoffset: 900; animation: ecg-draw 1.8s ease-out 0.2s forwards; }
+@keyframes ecg-draw { to { stroke-dashoffset: 0; } }
+
+/* Dark mode: white panels become the dark surface; teal text and status colours take lighter steps
+   so they keep their contrast. Print pages never get the dark class. */
+.dark .bg-white { background-color: rgb(var(--surface)); }
+.dark .bg-white\/90 { background-color: rgb(var(--surface) / 0.9); }
+.dark .bg-slate-900\/50 { background-color: rgb(0 0 0 / 0.6); }
+.dark .text-blue-600, .dark .text-blue-700, .dark .text-blue-800,
+.dark .text-brand-600, .dark .text-brand-700, .dark .text-brand-800 { color: #5CCFC4; }
+.dark .hover\:text-blue-700:hover { color: #8BE0D8; }
+.dark .border-blue-600, .dark .border-brand-600 { border-color: #2FB0A6; }
+.dark .bg-red-50 { background-color: rgb(127 29 29 / 0.25); }
+.dark .bg-red-100 { background-color: rgb(127 29 29 / 0.45); }
+.dark .text-red-600 { color: #F87171; }
+.dark .text-red-700, .dark .text-red-800, .dark .text-red-900 { color: #FCA5A5; }
+.dark .border-red-200, .dark .border-red-300 { border-color: rgb(248 113 113 / 0.4); }
+.dark .bg-amber-50, .dark .bg-amber-50\/40 { background-color: rgb(146 64 14 / 0.25); }
+.dark .bg-amber-100 { background-color: rgb(146 64 14 / 0.45); }
+.dark .text-amber-800, .dark .text-amber-900 { color: #FCD34D; }
+.dark .border-amber-300 { border-color: rgb(251 191 36 / 0.45); }
+.dark .bg-green-50 { background-color: rgb(20 83 45 / 0.3); }
+.dark .bg-green-100 { background-color: rgb(20 83 45 / 0.5); }
+.dark .text-green-700, .dark .text-green-800 { color: #86EFAC; }
+.dark .border-green-200 { border-color: rgb(74 222 128 / 0.35); }
+.dark .shadow-panel { box-shadow: none; }
+
+/* Empty list: a quiet inbox mark above the message. */
+.empty-cell { @apply px-4 py-12 text-center text-sm text-slate-500; }
+.empty-cell::before {
+  content: ''; display: block; width: 40px; height: 40px; margin: 0 auto 10px; border-radius: 12px;
+  background: rgb(var(--slate-100)) center / 22px no-repeat
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2393A5A7' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 12h-6l-2 3h-4l-2-3H2'/%3E%3Cpath d='M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z'/%3E%3C/svg%3E");
+}
+
+/* Phones (under 640px): every list table becomes a stack of cards, one per row, each value
+   labelled with its column name (labels are added by Layout from the table's header). */
+@media (max-width: 639px) {
+  table.stack-sm thead { display: none; }
+  table.stack-sm, table.stack-sm tbody { display: block; width: 100%; }
+  table.stack-sm tbody tr { display: block; padding: 10px 16px; border-top: 1px solid rgb(var(--slate-200)); }
+  table.stack-sm tbody tr:first-child { border-top: 0; }
+  table.stack-sm tbody td:not(.hidden) {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+    padding: 3px 0 !important; text-align: right;
+  }
+  table.stack-sm tbody td[data-label]:not([data-label=''])::before {
+    content: attr(data-label); flex-shrink: 0; text-align: left; font-size: 13px; color: rgb(var(--slate-500));
+  }
+  table.stack-sm tbody td[data-label=''] { justify-content: flex-end; }
+  table.stack-sm tbody td.empty-cell { display: block; text-align: center; }
+  table.stack-sm tbody td > * { min-width: 0; }
+}
+
+/* Phone menu slides in from the left when opened. */
+.drawer-in { animation: drawer-in 180ms ease-out; }
+@keyframes drawer-in { from { transform: translateX(-100%); } to { transform: translateX(0); } }
